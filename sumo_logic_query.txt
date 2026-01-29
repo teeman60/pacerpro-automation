@@ -1,0 +1,15 @@
+_sourceCategory=staging/rabbitmq
+| parse "responseTime=* status=* path=*" as responseTime, status, path
+| where responseTime > 3000 and path = ‘/api/data’
+| count as slow_requests
+
+
+
+
+Steps to creating an alarm
+1. run the above query
+2. click on save, then click on schedule save
+3. trigger condition is when slow_request > 5
+4. recovery condition is when slow_request <= 5
+5. run window = 10 minutes
+6 run frequency = every 5 minutes
